@@ -14,7 +14,7 @@ window.STORE = {
   },
 
   // Fim da campanha (barra de contagem e banners). Formato ISO com fuso de Brasília.
-  offerEndsAt: "2026-11-30T23:59:59-03:00",
+  offerEndsAt: "2026-12-07T23:59:59-03:00",
   campaignLabel: "BLACK FRIDAY",
   discountLabel: "ATÉ 48% OFF",
 
