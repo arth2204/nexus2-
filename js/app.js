@@ -613,8 +613,12 @@
   const pad = (n) => String(n).padStart(2, "0");
   const boxes = $$("[data-countdown]");
   boxes.forEach((b) => (b.innerHTML = ["Dias", "Horas", "Min", "Seg"].map((l) => `<div><b>00</b><small>${l}</small></div>`).join("")));
+  const renew = (S.offerRenewDays || 0) * 864e5;
   const tick = () => {
-    const ms = Math.max(0, end - Date.now());
+    let ms = end - Date.now();
+    // Quando zera, recomeça um ciclo de offerRenewDays dias, até offerRenewDays voltar a 0.
+    if (ms <= 0 && renew > 0) ms = renew - (-ms % renew);
+    ms = Math.max(0, ms);
     const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
     setAll("[data-countdown-inline]", `${pad(d)}d ${pad(h)}:${pad(m)}:${pad(s)}`);
     boxes.forEach((b) => $$("b", b).forEach((el, i) => (el.textContent = pad([d, h, m, s][i]))));

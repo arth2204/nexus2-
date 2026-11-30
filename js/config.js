@@ -15,6 +15,8 @@ window.STORE = {
 
   // Fim da campanha (barra de contagem e banners). Formato ISO com fuso de Brasília.
   offerEndsAt: "2026-12-07T23:59:59-03:00",
+  // Quando o contador zerar, recomeça sozinho com este número de dias. Para desligar, coloque 0.
+  offerRenewDays: 7,
   campaignLabel: "BLACK FRIDAY",
   discountLabel: "ATÉ 48% OFF",
 
